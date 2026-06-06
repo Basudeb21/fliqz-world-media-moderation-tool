@@ -1,2 +1,14 @@
-redis-cli LPUSH fliqz_moderation_video_queue '{"type":"attachment","table":"attachments","id":"test-0001-0000-0000-000000000001","data":{"file":"uploads/istockphoto-1348076572-640-adpp-is_mHi4Ju2l.mp4","type":"videos","post_id":1,"user_id":1}}'
+redis-cli LPUSH fliqz_moderation_video_queue 
+'{"type":"attachment","table":"attachments","id":"test-0001-0000-0000-000000000001","data":{"file":"uploads/istockphoto-1348076572-640-adpp-is_mHi4Ju2l.mp4","type":"videos","post_id":1,"user_id":1}}'
 SELECT * FROM attachments ORDER BY created_at DESC LIMIT 1;
+
+
+single ->
+redis-cli LPUSH fliqz_moderation_video_queue '{"type":"attachment","table":"attachments","id":"test-0001-0000-0000-000000000001","data":{"file":"uploads/test.mp4","type":"videos","post_id":1,"user_id":1}}'
+multiple ->
+redis-cli LPUSH fliqz_moderation_video_queue '{"type":"attachment","table":"attachments","id":"test-0001-0000-0000-000000000001","data":{"file":["uploads/test.mp4","uploads/test.mp4"],"type":"videos","post_id":1,"user_id":1}}'
+
+# Single image
+redis-cli LPUSH fliqz_moderation_image_queue '{"type":"attachment","table":"attachments","id":"1000","data":{"file":"uploads/test.jpg","type":"images","post_id":1,"user_id":1}}'
+# Multiple images (array)
+redis-cli LPUSH fliqz_moderation_image_queue '{"type":"attachment","table":"attachments","id":"test-0002-0000-0000-000000000001","data":{"file":["uploads/test.jpg","uploads/test2.jpg"],"type":"images","post_id":1,"user_id":1}}'
